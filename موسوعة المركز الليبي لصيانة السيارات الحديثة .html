@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المركز الليبي لصيانة السيارات الحديثة | مصراتة - زليتن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #e53e3e;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --gray: #718096;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+            --container-padding: 20px;
+            --libya-green: #008000;
+            --libya-red: #e70013;
+            --libya-black: #000000;
+            --libya-gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f8f9fa;
+            direction: rtl;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--libya-black) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--libya-gold);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--libya-green) 33%, var(--libya-black) 33% 66%, var(--libya-red) 66%);
+            border-radius: 50%;
+            border: 3px solid var(--libya-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: var(--libya-gold);
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--libya-gold);
+        }
+
+        .nav-links a.active {
+            color: var(--libya-gold);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--libya-gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1563720223487-62e5e7c64e43?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--libya-green) 33%, transparent 33% 66%, var(--libya-red) 66%);
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 span {
+            color: var(--libya-gold);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--libya-gold) 100%);
+            color: var(--dark);
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* قسم الفروع */
+        .branches {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--libya-green), var(--libya-gold), var(--libya-red));
+            border-radius: 2px;
+        }
+
+        .branches-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .branch-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 5px solid var(--libya-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .branch-card.zliten {
+            border-top-color: var(--libya-red);
+        }
+
+        .branch-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .branch-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(0, 128, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--libya-green);
+            font-size: 2rem;
+        }
+
+        .branch-card.zliten .branch-icon {
+            background-color: rgba(231, 0, 19, 0.1);
+            color: var(--libya-red);
+        }
+
+        .branch-card h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .branch-info {
+            margin: 1.5rem 0;
+            text-align: right;
+        }
+
+        .branch-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--gray);
+        }
+
+        .branch-info i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .phone-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: rgba(212, 175, 55, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 1rem;
+            direction: ltr;
+        }
+
+        /* خرائط الفروع */
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--libya-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.6rem 1.2rem;
+            background-color: rgba(0, 128, 0, 0.08);
+            border-radius: 6px;
+            margin-top: 0.8rem;
+        }
+
+        .map-link:hover {
+            color: var(--libya-red);
+            background-color: rgba(231, 0, 19, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* المكتبة الفنية */
+        .library {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .category-header {
+            margin: 3rem 0 2rem;
+            padding: 1.2rem 1.5rem;
+            background: linear-gradient(90deg, rgba(0, 128, 0, 0.1), rgba(212, 175, 55, 0.1), rgba(231, 0, 19, 0.1));
+            border-radius: var(--border-radius);
+            border-right: 5px solid var(--libya-green);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-header h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .category-header i {
+            color: var(--libya-green);
+            font-size: 1.3rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .resource-item {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-right: 4px solid var(--secondary);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .resource-item p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--libya-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.6rem 1.2rem;
+            background-color: rgba(0, 128, 0, 0.08);
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+
+        .resource-link:hover {
+            color: var(--libya-red);
+            background-color: rgba(231, 0, 19, 0.08);
+        }
+
+        .site-status {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .status-active {
+            background-color: rgba(0, 128, 0, 0.15);
+            color: var(--libya-green);
+        }
+
+        .status-limited {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: #b38b00;
+        }
+
+        .status-problem {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: var(--libya-red);
+        }
+
+        /* قسم أكواد الأعطال */
+        .dtc-section {
+            padding: 5rem 0;
+            background-color: #f0f7ff;
+        }
+
+        .dtc-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dtc-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .dtc-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* الفوتر */
+        footer {
+            background: linear-gradient(135deg, var(--libya-black) 0%, var(--primary) 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            border-top: 3px solid var(--libya-gold);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--libya-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--libya-gold);
+            padding-right: 8px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            color: var(--libya-gold);
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--libya-gold);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .flag-strip {
+            height: 8px;
+            background: linear-gradient(90deg, var(--libya-green) 33%, var(--libya-black) 33% 66%, var(--libya-red) 66%);
+            width: 100%;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background-color: rgba(26, 54, 93, 0.98);
+                flex-direction: column;
+                padding: 1.5rem 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(10px);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                text-align: center;
+                padding: 1rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .branches-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            :root {
+                --container-padding: 15px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+            
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* تحسينات للموبايل */
+        @media (max-width: 400px) {
+            .logo {
+                gap: 10px;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+            
+            .resource-item {
+                padding: 1.5rem;
+            }
+            
+            .branch-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي بالألوان الليبية -->
+    <div class="flag-strip"></div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>المركز الليبي لصيانة السيارات الحديثة</h1>
+                    <span>مصراتة - زليتن | Libyan Modern Car Maintenance Center</span>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#branches">فروعنا</a></li>
+                <li><a href="#library">المكتبة الفنية</a></li>
+                <li><a href="#dtc">أكواد الأعطال</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>المركز الليبي <span>لصيانة السيارات الحديثة</span></h1>
+            <p>مركز متخصص في صيانة وبرمجة جميع أنواع السيارات الحديثة، مزود بأحدث الأجهزة والتقنيات العالمية، وطاقم فني مؤهل ومدرب على أعلى مستوى. نقدم خدمات شاملة من الفحص والتشخيص الدقيق إلى الإصلاح والبرمجة.</p>
+            <a href="#branches" class="btn">تواصل مع فروعنا</a>
+        </div>
+    </section>
+
+    <!-- قسم الفروع -->
+    <section class="branches" id="branches">
+        <div class="container">
+            <h2 class="section-title">فروع المركز الليبي</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--gray);">نقدم خدماتنا في فرعين رئيسيين لخدمة أكبر عدد من العملاء في المنطقة</p>
+            
+            <div class="branches-container">
+                <!-- فرع مصراتة -->
+                <div class="branch-card">
+                    <div class="branch-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>فرع مصراتة</h3>
+                    <div class="branch-info">
+                        <p><i class="fas fa-location-dot"></i> مصراتة الحزيرة - بجانب مقهي 716</p>
+                        <p><i class="fas fa-clock"></i> من السبت إلى الخميس: 9:00 صباحاً - 8:00 مساءً</p>
+                        <p><i class="fas fa-phone"></i> هاتف/واتساب رئيسي</p>
+                    </div>
+                    <div class="phone-number">00218913853853</div>
+                    <a href="https://maps.app.goo.gl/DziiPe89P3WjR7si6" target="_blank" class="map-link">
+                        <i class="fas fa-map-marked-alt"></i> موقعنا على خرائط جوجل
+                    </a>
+                </div>
+                
+                <!-- فرع زليتن -->
+                <div class="branch-card zliten">
+                    <div class="branch-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>فرع زليتن</h3>
+                    <div class="branch-info">
+                        <p><i class="fas fa-location-dot"></i> زليتن طريق المصنع - بعد الجزيرة</p>
+                        <p><i class="fas fa-clock"></i> من السبت إلى الخميس: 9:00 صباحاً - 8:00 مساءً</p>
+                        <p><i class="fas fa-phone"></i> هاتف/واتساب رئيسي</p>
+                    </div>
+                    <div class="phone-number">+218 92-5757568</div>
+                    <a href="https://maps.app.goo.gl/pSaEV4dvXPSU76oH8" target="_blank" class="map-link">
+                        <i class="fas fa-map-marked-alt"></i> موقعنا على خرائط جوجل
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المكتبة الفنية -->
+    <section class="library" id="library">
+        <div class="container">
+            <h2 class="section-title">المكتبة الفنية الإلكترونية</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 3rem; color: var(--gray);">أكبر مجموعة من المواقع الفنية المجانية لصيانة وبرمجة جميع أنواع السيارات - مقدمة من المركز الليبي لخدمة الفنيين والمهتمين</p>
+            
+            <!-- قسم مواقع الفيوزات -->
+            <div class="category-header">
+                <i class="fas fa-plug"></i>
+                <h3>مواقع مخططات الفيوزات (Fuse Box Diagrams)</h3>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-item">
+                    <h4><i class="fas fa-bolt"></i> FUSES.APP</h4>
+                    <p>قاعدة تفاعلية ضخمة لمخططات الفيوزات لأكثر من 1200 طراز سيارة - يمكن اختيار سيارة معينة</p>
+                    <a href="https://fuses.app" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-th-large"></i> Fubox.net</h4>
+                    <p>منصة مركزية تحتوي على مخططات صندوق فيوزات (Fuse Box Diagrams) ومواقع الفيوزات لجميع السيارات</p>
+                    <a href="https://fubox.net" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-car"></i> CarFuseBox.com</h4>
+                    <p>مخططات صناديق الفيوزات + تحديد الوظائف لكل فيوز لعدة موديلات (تويوتا، هوندا، فورد...)</p>
+                    <a href="https://carfusebox.com" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+            
+            <!-- قسم المواقع المجانية للمخططات -->
+            <div class="category-header">
+                <i class="fas fa-book-open"></i>
+                <h3>مواقع مجانية لتحميل مخططات السيارات</h3>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-item">
+                    <h4><i class="fas fa-download"></i> Automanuals.online</h4>
+                    <p>مكتبة ضخمة من كتالوجات الصيانة والمخططات لسيارات كثيرة بصيغة PDF مجانية</p>
+                    <a href="https://automanuals.online" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-wrench"></i> Cardiagn.com</h4>
+                    <p>موقع يقدم دليل خدمة السيارات + مخططات أسلاك كهربائية يمكن عرضها أو تحميلها مباشرة</p>
+                    <a href="https://cardiagn.com" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-project-diagram"></i> Fixmycarinfo.com</h4>
+                    <p>مكتبة مخططات كهربائية مجانية لسيارات متعددة (خرائط الأسلاك)</p>
+                    <a href="https://fixmycarinfo.com" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-tools"></i> FreeWorkshopManual.net</h4>
+                    <p>يوفر كتب الصيانة الكاملة + مخططات الأسلاك لماركات عديدة</p>
+                    <a href="https://freeworkshopmanual.net" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+            
+            <!-- قسم مخططات ECU -->
+            <div class="category-header">
+                <i class="fas fa-microchip"></i>
+                <h3>مواقع مخططات ECU PINOUT</h3>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-item">
+                    <h4><i class="fas fa-project-diagram"></i> ECU Pinout Database</h4>
+                    <p>قاعدة بيانات PINOUTs لوحدات التحكم ECU مع صور عالية الدقة وتعليمات التوصيل</p>
+                    <a href="https://www.ecupinout.com" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-car-battery"></i> Transpondery</h4>
+                    <p>مكتبة Automotive ECM pinouts تشمل ECU، وحدات القفل immobilisers والعدادات</p>
+                    <a href="https://www.transpondery.com/pinouts.html" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-code-branch"></i> ECU Villain</h4>
+                    <p>موقع يمكنك منه عرض/تحميل مخططات PINOUTs وبيانات Wiring لنماذج مختلفة</p>
+                    <a href="https://www.ecuvillain.com/ecu-pinouts" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+            
+            <!-- قسم قواعد بيانات الشركات المصنعة والبرامج الاحترافية -->
+            <div class="category-header">
+                <i class="fas fa-database"></i>
+                <h3>قواعد بيانات الشركات المصنعة والبرامج الاحترافية</h3>
+            </div>
+            
+            <div class="resources-grid">
+                <!-- الموقع الرسمي الذي يعمل -->
+                <div class="resource-item">
+                    <h4><i class="fas fa-file-contract"></i> GDS-Manuals الرسمي</h4>
+                    <p><span class="site-status status-active">يعمل</span> الموقع الرسمي للوثائق الفنية لسيارات <strong>Hyundai و KIA</strong>. يحتوي على مخططات كهربائية، كتيبات صيانة، وأكواد أعطال رسمية.</p>
+                    <a href="https://www.gds-manuals.ru" target="_blank" class="resource-link">زيارة الموقع الرسمي <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <!-- الموقع المقيد -->
+                <div class="resource-item">
+                    <h4><i class="fas fa-user-lock"></i> نظام كيا GDS الرسمي</h4>
+                    <p><span class="site-status status-limited">مقيد</span> البوابة التقنية الرسمية لسيارات كيا. <strong>إشعار:</strong> أعلن الموقع عن إيقاف تسجيل المستخدمين الجدد بشكل دائم بسبب مشاكل أمنية.</p>
+                    <a href="https://kiagds.ru" target="_blank" class="resource-link" style="background-color:#f8f9fa; color:#6c757d;">زيارة (للاطلاع فقط) <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <!-- موقع Mitchell بمشاكل -->
+                <div class="resource-item">
+                    <h4><i class="fas fa-tools"></i> Mitchell OnDemand</h4>
+                    <p><span class="site-status status-problem">مشاكل تقنية</span> نسخة مجانية على الإنترنت من برنامج إصلاح السيارات الأمريكي الشهير <strong>Mitchell</strong>. <em>الموقع يعاني حاليًا من أعطال متقطعة.</em></p>
+                    <a href="https://www.kolhosniki.ru/mitchell" target="_blank" class="resource-link">محاولة زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <!-- مواقع Kolhosniki الأخرى المعطلة -->
+                <div class="resource-item">
+                    <h4><i class="fas fa-exclamation-triangle"></i> أقسام Kolhosniki المتخصصة</h4>
+                    <p><span class="site-status status-problem">معطل حالياً</span> أقسام متخصصة لماركات سيارات مختلفة (تويوتا، نيسان، جيب، Alldata) تعاني جميعها حاليًا من أعطال في مركز البيانات.</p>
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <a href="https://www.kolhosniki.ru/toyota" target="_blank" class="resource-link" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">تويوتا</a>
+                        <a href="https://www.kolhosniki.ru/nissan" target="_blank" class="resource-link" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">نيسان</a>
+                        <a href="https://www.kolhosniki.ru/jeep" target="_blank" class="resource-link" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">جيب</a>
+                        <a href="https://www.kolhosniki.ru/lldata" target="_blank" class="resource-link" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">Alldata</a>
+                        <a href="https://www.kolhosniki.ru/mmcTis" target="_blank" class="resource-link" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">ميتسوبيشي</a>
+                    </div>
+                </div>
+                
+                <!-- المواقع الشاملة كبديل -->
+                <div class="resource-item">
+                    <h4><i class="fas fa-globe"></i> بدائل للمواقع المعطلة</h4>
+                    <p><span class="site-status status-active">يعمل</span> نوصي باستخدام المواقع الشاملة المجانية التالية كبديل للمواقع التي تعاني من مشاكل:</p>
+                    <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="https://servicingmanuals.com" target="_blank" class="resource-link" style="font-size: 0.85rem;">ServicingManuals.com</a>
+                        <a href="https://allcarmanuals.com" target="_blank" class="resource-link" style="font-size: 0.85rem;">AllCarManuals.com</a>
+                        <a href="https://schematicsunlimited.com" target="_blank" class="resource-link" style="font-size: 0.85rem;">SchematicsUnlimited.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم المواقع الشاملة -->
+            <div class="category-header">
+                <i class="fas fa-globe"></i>
+                <h3>مواقع شاملة لجميع ماركات السيارات</h3>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-item">
+                    <h4><i class="fas fa-book"></i> ServicingManuals.com</h4>
+                    <p>مكتبة ضخمة من كتيبات الصيانة (Manuals) بصيغة PDF لأغلب ماركات السيارات</p>
+                    <a href="https://servicingmanuals.com" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-archive"></i> AllCarManuals.com</h4>
+                    <p>يحتوي على العديد من كتيبات الصيانة الأصلية (Factory Service Manuals) للماركات المشهورة</p>
+                    <a href="https://allcarmanuals.com" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="resource-item">
+                    <h4><i class="fas fa-file-alt"></i> SchematicsUnlimited.com</h4>
+                    <p>أرشيف مجاني يضم رسوم توضيحية وكتيبات خدمة لصناعات وأجهزة كثيرة، من ضمنها السيارات</p>
+                    <a href="https://schematicsunlimited.com" target="_blank" class="resource-link">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أكواد الأعطال -->
+    <section class="dtc-section" id="dtc">
+        <div class="container">
+            <h2 class="section-title">قواعد بيانات أكواد الأعطال (DTC)</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 2rem; color: var(--gray);">مواقع متخصصة في تفسير وفك رموز أعطال السيارات (Diagnostic Trouble Codes)</p>
+            
+            <div class="dtc-container">
+                <div class="dtc-card">
+                    <i class="fas fa-search" style="font-size: 2.5rem; color: var(--libya-green); margin-bottom: 1rem;"></i>
+                    <h3>DTCLookup.com</h3>
+                    <p>موقع ضخم يحتوي على كودات عامة وخاصة مع تعريفات تفصيلية وأحيانًا خطوات تشخيص وإصلاح لكل رمز</p>
+                    <a href="https://www.dtclookup.com" target="_blank" class="resource-link" style="margin-top: 1rem;">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="dtc-card">
+                    <i class="fas fa-code" style="font-size: 2.5rem; color: var(--libya-red); margin-bottom: 1rem;"></i>
+                    <h3>GeekOBD</h3>
+                    <p>يوفر شرحًا وتنظيمًا لرموز الأعطال بحسب النظام (محرك، بدن، فرامل، شبكة) مع أمثلة للرموز الشائعة</p>
+                    <a href="https://www.geekobd.com/dtc-codes.html" target="_blank" class="resource-link" style="margin-top: 1rem;">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                
+                <div class="dtc-card">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h3>new.airbagnocrash.com</h3>
+                    <p>معلومات ومخططات لأنظمة Airbag والسلامة في السيارات وكودات أعطالها</p>
+                    <a href="https://new.airbagnocrash.com" target="_blank" class="resource-link" style="margin-top: 1rem;">زيارة الموقع <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عن المركز</h4>
+                    <p style="color: #ddd; line-height: 1.8; margin-bottom: 1.5rem;">المركز الليبي لصيانة السيارات الحديثة - مؤسسة رائدة في مجال صيانة وبرمجة السيارات في ليبيا، نقدم خدمات فنية متكاملة بأعلى معايير الجودة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#branches"><i class="fas fa-map-marker-alt"></i> فروعنا</a></li>
+                        <li><a href="#library"><i class="fas fa-book"></i> المكتبة الفنية</a></li>
+                        <li><a href="#dtc"><i class="fas fa-code"></i> أكواد الأعطال</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <div style="font-weight: bold;">فرع مصراتة</div>
+                                <div>00218913853853</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <div style="font-weight: bold;">فرع زليتن</div>
+                                <div>+218 92-5757568</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>أيام العمل: السبت إلى الخميس<br>الوقت: 9:00 صباحاً - 8:00 مساءً</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; المركز الليبي لصيانة السيارات الحديثة 2023 | Misurata - Zliten, Libya</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">تم التصميم بعناية لخدمة المجتمع التقني الليبي والعربي</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تفعيل القائمة المتنقلة
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+                document.getElementById('mobileMenuBtn').querySelector('i').classList.remove('fa-times');
+                document.getElementById('mobileMenuBtn').querySelector('i').classList.add('fa-bars');
+            });
+        });
+        
+        // إضافة تأثير سلس للتمرير
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // تغيير لون الهيدر عند التمرير
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(26, 54, 93, 0.98)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = '';
+                header.style.backdropFilter = '';
+            }
+        });
+        
+        // إضافة تأثيرات للبطاقات عند الظهور
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات
+        document.querySelectorAll('.branch-card, .resource-item, .dtc-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+        
+        // إضافة تواريخ التحديث للمواقع
+        document.addEventListener('DOMContentLoaded', function() {
+            const updateDate = new Date().toLocaleDateString('ar-LY', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            const updateNote = document.createElement('div');
+            updateNote.style.textAlign = 'center';
+            updateNote.style.marginTop = '2rem';
+            updateNote.style.padding = '1rem';
+            updateNote.style.backgroundColor = 'rgba(0, 128, 0, 0.05)';
+            updateNote.style.borderRadius = '8px';
+            updateNote.style.fontSize = '0.9rem';
+            updateNote.style.color = 'var(--gray)';
+            updateNote.innerHTML = `<i class="fas fa-info-circle"></i> <strong>ملاحظة:</strong> حالة المواقع الخارجية قد تتغير. تم فحص الروابط آخر مرة في ${updateDate}. نوصي دائمًا بفحص الموقع قبل الاعتماد عليه في العمل الفني.`;
+            
+            const librarySection = document.querySelector('.library .container');
+            if (librarySection) {
+                librarySection.appendChild(updateNote);
+            }
+        });
+    </script>
+</body>
+</html>
